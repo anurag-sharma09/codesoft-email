@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity | Notification</title>
+    <!-- Keep CSS internal for email client compatibility (most modern clients support style tags) -->
+    <style>
+        /* Base Reset */
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+        table { border-collapse: collapse !important; }
+        body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #090A0F; }
+
+        /* Typography */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        .font-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; }
+
+        /* Platform Theme: Functional Futurism */
+        .wrapper { width: 100%; table-layout: fixed; background-color: #090A0F; padding-top: 40px; padding-bottom: 40px; }
+        .main-content { max-width: 600px; margin: 0 auto; width: 100%; background-color: #11131C; border: 1px solid #1F2437; border-radius: 12px; overflow: hidden; }
+        
+        /* Typography Utility Classes */
+        .text-main { color: #F8FAFC; }
+        .text-muted { color: #94A3B8; }
+        .text-blue { color: #38BDF8; }
+        .text-green { color: #10B981; }
+
+        /* Modular Spacing */
+        .p-8 { padding: 32px; }
+        .py-8 { padding-top: 32px; padding-bottom: 32px; }
+        .px-8 { padding-left: 32px; padding-right: 32px; }
+        .mb-4 { margin-bottom: 16px; }
+
+        /* Data Grid */
+        .data-grid-item { background-color: #181B27; border: 1px solid #1F2437; border-radius: 8px; padding: 16px; }
+        .data-label { color: #94A3B8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 8px; }
+        .data-value { color: #F8FAFC; font-size: 14px; word-break: break-all; }
+
+        /* Button */
+        .btn-primary { background-color: transparent; border: 1px solid #38BDF8; color: #38BDF8; text-decoration: none; padding: 14px 24px; border-radius: 6px; display: inline-block; font-weight: 600; font-size: 14px; transition: all 0.2s; letter-spacing: 0.02em; text-align: center; width: 200px; box-shadow: 0 0 10px rgba(56, 189, 248, 0.1) inset; }
+        .btn-primary:hover { background-color: rgba(56, 189, 248, 0.1); box-shadow: 0 0 15px rgba(56, 189, 248, 0.2) inset; }
+
+        /* Responsive Utilities */
+        @media screen and (max-width: 600px) {
+            .wrapper { padding-top: 0; padding-bottom: 0; }
+            .main-content { border-radius: 0; border-left: none; border-right: none; }
+            .stack-column { display: block !important; width: 100% !important; padding-right: 0 !important; margin-bottom: 16px; }
+            .stack-column:last-child { margin-bottom: 0; }
+            .btn-primary { width: 100% !important; box-sizing: border-box; }
+        }
+    </style>
+</head>
+<body>
+
+<center class="wrapper">
+    <!-- Using Ghost columns for Outlook 600px width limit -->
+    <!--[if (gte mso 9)|(IE)]>
+    <table width="600" align="center" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td>
+    <![endif]-->
+
+    <table class="main-content" align="center" cellpadding="0" cellspacing="0" border="0">
+        <!-- ================= HEADER MODULE ================= -->
+        <tr>
+            <td class="p-8" style="border-bottom: 1px solid #1F2437; text-align: center;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td align="center">
+                            <!-- Antigravity Logo Placeholder -->
+                            <img src="assets/antigravity_logo.png" alt="Antigravity Logo" width="48" height="48" style="display: block; margin: 0 auto; border-radius: 8px;">
+                            <div class="font-sans text-main" style="font-size: 18px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 16px;">
+                                Antigravity
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- ================= MAIN STATUS MODULE ================= -->
+        <!-- Swap out this entire <tr> based on the notification type -->
+        <tr>
+            <td class="p-8 pb-0">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td align="center" style="padding-bottom: 24px;">
+                            <!-- Success Neon Checkmark -->
+                            <img src="assets/success_icon.png" alt="Success" width="64" height="64" style="display: block; margin: 0 auto;">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" class="font-sans">
+                            <h1 style="color: #F8FAFC; font-size: 24px; font-weight: 600; margin: 0 0 8px 0; line-height: 1.3;">
+                                Deployment Successful
+                            </h1>
+                            <p style="color: #94A3B8; font-size: 15px; margin: 0; line-height: 1.6; max-width: 400px; margin-left: auto; margin-right: auto;">
+                                Hello <span class="text-main">{{UserName}}</span>, your smart contract has been successfully deployed and verified on the network.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- ================= DATA GRID MODULE ================= -->
+        <!-- Highly technical, modular data representation -->
+        <tr>
+            <td class="p-8">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td style="padding-bottom: 16px;">
+                            <div class="font-sans text-main" style="font-size: 14px; font-weight: 600; border-bottom: 1px solid #1F2437; padding-bottom: 8px;">
+                                Execution Details
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Two Column Grid for Desktop, Stacks on Mobile -->
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <!-- Column 1 -->
+                        <td class="stack-column" width="50%" valign="top" style="padding-right: 8px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="data-grid-item">
+                                        <div class="font-sans data-label">Action Target</div>
+                                        <div class="font-mono data-value">{{ContractName}}</div>
+                                    </td>
+                                </tr>
+                                <tr><td height="16" style="font-size: 16px; line-height: 16px;">&nbsp;</td></tr> <!-- Spacer -->
+                                <tr>
+                                    <td class="data-grid-item">
+                                        <div class="font-sans data-label">Protocol / Network</div>
+                                        <div class="font-sans data-value" style="display: flex; align-items: center; gap: 8px;">
+                                            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: #38BDF8;"></span>
+                                            {{TargetNetwork}}
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+
+                        <!-- Column 2 -->
+                        <td class="stack-column" width="50%" valign="top" style="padding-left: 8px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td class="data-grid-item">
+                                        <div class="font-sans data-label">Execution Hash</div>
+                                        <div class="font-mono text-blue" style="font-size: 14px; word-break: break-all;">
+                                            <a href="{{TxHashURL}}" style="color: #38BDF8; text-decoration: underline; text-underline-offset: 4px;">{{TxHash}}</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr><td height="16" style="font-size: 16px; line-height: 16px;">&nbsp;</td></tr> <!-- Spacer -->
+                                <tr>
+                                    <td class="data-grid-item">
+                                        <div class="font-sans data-label">Timestamp (UTC)</div>
+                                        <div class="font-mono data-value">{{Timestamp}}</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- ================= GITHUB MODULE (OPTIONAL ALTERNATIVE) ================= -->
+        <!-- 
+        If sending a GitHub notification, replace the Main Status and Data Grid above with this block.
+        <tr>
+            <td class="p-8">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td align="center" style="padding-bottom: 24px;">
+                            <div style="width: 64px; height: 64px; border-radius: 12px; background-color: #181B27; border: 1px solid #1F2437; display: inline-flex; align-items: center; justify-content: center; color: #F8FAFC; font-size: 24px; font-family: 'JetBrains Mono';">
+                                &lt;/&gt;
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center" class="font-sans">
+                            <h1 style="color: #F8FAFC; font-size: 20px; font-weight: 500; margin: 0 0 8px 0; line-height: 1.3;">
+                                Repository Synced
+                            </h1>
+                            <p style="color: #94A3B8; font-size: 14px; margin: 0; line-height: 1.6;">
+                                <span class="font-mono text-blue">{{RepoName}}</span> has been synchronized with the main branch.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        -->
+
+        <!-- ================= CALL TO ACTION MODULE ================= -->
+        <tr>
+            <td class="px-8 pb-8" align="center">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td align="center" style="padding-top: 16px; border-top: 1px solid #1F2437;">
+                            <!-- Large Touch Target Button -->
+                            <table cellpadding="0" cellspacing="0" border="0" style="margin-top: 24px;">
+                                <tr>
+                                    <td align="center">
+                                        <a href="{{ActionURL}}" class="btn-primary font-mono">
+                                            > VIEW_ON_EXPLORER
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+        <!-- ================= FOOTER MODULE ================= -->
+        <tr>
+            <td class="py-8 px-8" style="background-color: #0d0f17; border-top: 1px solid #1F2437; text-align: center;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                        <td class="font-sans text-muted" style="font-size: 12px; line-height: 1.6;">
+                            This message was generated autonomously by the Antigravity Agent Platform.<br>
+                            If you have questions, review the <a href="https://antigravity.dev/docs" style="color: #38BDF8; text-decoration: none;">mission logs</a> or <a href="#" style="color: #38BDF8; text-decoration: none;">adjust alerting rules</a>.<br><br>
+                            &copy; 2026 Antigravity Inc. Deep Space Node 42.
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+
+    </table>
+
+    <!--[if (gte mso 9)|(IE)]>
+        </td>
+      </tr>
+    </table>
+    <![endif]-->
+</center>
+
+</body>
+</html>

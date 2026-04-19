@@ -2,8 +2,10 @@
 .vscode/
 .idea/
 node_modules/
+.env
 .DS_Store
 Thumbs.db
+
 
 # Project generated artifacts (exclude internal planning docs)
 implementation_plan.md
