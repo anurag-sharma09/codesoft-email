@@ -26,15 +26,20 @@ app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'Nexus API running.', timestamp: new Date().toISOString() });
 });
 
-// ─── Database & Server Start ──────────────────────────────────────────────────
+// ─── Database Connection ──────────────────────────────────────────────────────
 mongoose
   .connect(process.env.MONGO_URI || 'mongodb://localhost:27017/nexus_campaigns')
-  .then(() => {
-    console.log('✅  MongoDB connected successfully.');
-    app.listen(PORT, () => console.log(`🚀  Server running on http://localhost:${PORT}`));
-  })
-  .catch((err) => {
-    console.error('❌  MongoDB connection error:', err.message);
-    process.exit(1);
+  .then(() => console.log('✅  MongoDB connected successfully.'))
+  .catch((err) => console.error('❌  MongoDB connection error:', err.message));
+
+// ─── Server listener ────────────────────────────────────────────────────────
+// Only start the server if we're not running in a serverless environment (Vercel)
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀  Server running on http://localhost:${PORT}`);
   });
+}
+
+// Export for Vercel
+export default app;
 
